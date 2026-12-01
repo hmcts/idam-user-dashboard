@@ -86,12 +86,14 @@ types from entering transitive middleware declarations.
 
 Do not force an unsupported transitive major override.
 
-As of 2026-11-05, the application's direct glob dependency is ^14.0.3,
-resolving to glob 14.0.3 and its supported minimatch 11.0.4 dependency. This
+As of 2026-12-01, the application's direct glob dependency is ^14.0.6,
+resolving to glob 14.0.7 and its supported minimatch 11 dependency. This
 resolves the production glob cancellation bypass (GHSA-3g3m-2fjr-6pw4) and
 minimatch pattern amplification (GHSA-g3hv-75wg-m249) findings; their production
 audit baseline entries were removed. Application route discovery uses a fixed
-startup glob without cancellation or user-supplied patterns.
+startup glob without cancellation or user-supplied patterns. Glob 14.0.6 is
+the minimum patched release for the ignore-pattern brace expansion limit
+vulnerability (GHSA-qxr8-q827-836c); retain that minimum when updating Glob.
 
 The former global minimatch resolution is now scoped to the existing legacy
 request ranges, preserving their resolved 10.2.6 version without downgrades.
