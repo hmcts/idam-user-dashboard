@@ -1,20 +1,19 @@
-# ---- Base image ----
-FROM hmctsprod.azurecr.io/base/node:24-alpine as base
-COPY --chown=hmcts:hmcts . .
-RUN yarn install && yarn workspaces focus \
-  && yarn cache clean
-
 # ---- Build image ----
-FROM base as build
+FROM hmctsprod.azurecr.io/base/node:24-alpine AS build
+COPY --chown=hmcts:hmcts . .
 
-ARG GIT_COMMIT
+ARG GIT_COMMIT=unknown
 ENV GIT_COMMIT=$GIT_COMMIT
 
-RUN yarn install && yarn build:prod
+RUN yarn install --immutable && yarn build:prod
 
 # ---- Runtime image ----
-FROM base as runtime
-RUN rm -rf webpack/ webpack.config.js
+FROM hmctsprod.azurecr.io/base/node:24-alpine AS runtime
+COPY --chown=hmcts:hmcts package.json yarn.lock .yarnrc.yml tsconfig.json ./
+COPY --chown=hmcts:hmcts .yarn/ ./.yarn/
+RUN yarn workspaces focus --production && yarn cache clean
+
+COPY --chown=hmcts:hmcts config/ ./config/
 COPY --from=build --chown=hmcts:hmcts $WORKDIR/src/main ./src/main
 COPY --from=build --chown=hmcts:hmcts $WORKDIR/version .
 USER hmcts

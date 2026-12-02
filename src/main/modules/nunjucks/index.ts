@@ -23,7 +23,7 @@ export class Nunjucks {
       [path.join(__dirname, '..', '..', 'views'), govUkFrontendPath],
       {
         autoescape: true,
-        watch: this.developmentMode,
+        noCache: this.developmentMode,
         express: app,
       },
     );
