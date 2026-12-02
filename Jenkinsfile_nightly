@@ -82,11 +82,9 @@ try {
       ]
 
       steps.archiveArtifacts allowEmptyArchive: true, artifacts: 'functional-output/functional/reports/**/*'
-    }
 
-    if (!params.skipCrossBrowserTest) {
-      afterAlways('DependencyCheckNightly') {
-        stage('crossBrowserTest') {
+      if (!params.skipCrossBrowserTest) {
+        stage('Cross browser tests') {
           try {
             yarnBuilder.yarn('test:crossbrowser')
           } catch (err) {
