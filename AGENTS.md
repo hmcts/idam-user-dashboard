@@ -102,15 +102,30 @@ allowing glob 14 to use its supported minimatch 11 range. Do not extend these
 exceptions or force minimatch 11 into unsupported tooling ranges. Recheck the
 scoped resolutions as upstream dependencies upgrade.
 
+As of 2026-12-02, the lockfile resolves Glob's `minimatch@^11.0.5` to
+`11.0.10`, clearing audit findings 1251016, 1251034 and 1251035 without a
+resolution override. It also resolves `node-gyp`'s `tar@^7.5.4` to `7.5.24`,
+which clears finding 1251118. The remaining Tar findings require Tar 8.0.2 or
+later, and `node-gyp@13.1.0` still declares `tar@^7.5.7`. Recheck when a
+supported `node-gyp` release adopts a patched Tar 8 version.
+
 Jest helpers, Playwright/axe test tooling and npm-run-all2 belong in
 `devDependencies`. Moving these out of production dependencies removed the
 Jest/coverage glob 10.5.0 and 13.0.6 paths from the production audit. Latest
 `@jest/reporters@30.5.2` and `test-exclude@8.0.0` still require glob ^13.0.6;
 test-exclude also requires minimatch ^10.2.2, so development dependencies retain
-these findings pending supported upgrades. The Dockerfile currently installs
-development dependencies into the runtime image; production audit scope does
-not imply that those packages are absent from the deployed image. Runtime-image
-pruning remains a separate improvement.
+these findings pending supported upgrades.
+
+Sass and Sass Loader belong in `devDependencies`; the Docker build stage
+compiles the assets before a separate runtime stage installs production
+dependencies. Template rendering uses Nunjucks directly and disables its cache
+in development so template edits are picked up without a file watcher. The
+production audit excludes the remaining 17 Tar findings because `node-gyp`
+is only reachable from build and test tooling. Keep tracking those findings in
+the development audit until a supported `node-gyp` release adopts patched Tar.
+The HMCTS `24-alpine` base image inspected on 2026-12-02 also bundles
+`tar@7.5.22` inside npm. That copy is outside Yarn's application audit and needs
+to be addressed through a base image update.
 
 Joi is pinned to 18.3.1 to fix GHSA-4528-x5fx-h6hg. This preserves the existing
 Joi 18 major-version exception over express-openid-connect's Joi 17 range;
