@@ -86,6 +86,14 @@ types from entering transitive middleware declarations.
 
 Do not force an unsupported transitive major override.
 
+As of 2026-12-10, the lockfile resolves `protobufjs` to `7.6.6`, fixing
+GHSA-85hq-9rm8-3w8q (malformed input crossing field/message boundaries) and
+GHSA-vr58-973w-rrxh (unbounded recursion in runtime `Any.fromObject`). It is
+required through Azure Monitor's OpenTelemetry gRPC exporters and
+`@grpc/proto-loader@0.8.1`, whose `^7.5.5` range supports this patch. Both
+advisories have a 7.6.6 backport; no protobufjs 8 override or audit baseline
+entry is needed.
+
 As of 2026-12-01, the application's direct glob dependency is ^14.0.6,
 resolving to glob 14.0.7 and its supported minimatch 11 dependency. This
 resolves the production glob cancellation bypass (GHSA-3g3m-2fjr-6pw4) and
