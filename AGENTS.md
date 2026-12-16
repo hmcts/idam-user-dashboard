@@ -86,6 +86,16 @@ types from entering transitive middleware declarations.
 
 Do not force an unsupported transitive major override.
 
+As of 2026-12-16, resolutions scoped to
+`@launchdarkly/js-server-sdk-common/semver` and `jsonwebtoken/semver` pin production
+Semver to `7.8.6`, fixing CVE-2026-137201 (GHSA-rfgr-cjwv-66j6). The latest
+LaunchDarkly Node SDK 9.17.3 still requires JS Server SDK Common 2.27.1, which pins
+Semver to the vulnerable `7.5.4`; recheck this temporary exception when LaunchDarkly
+adopts a patched version. Jsonwebtoken 9.0.3 already supports `^7.5.4`, so its
+scoped resolution keeps the patched minimum explicit within its supported range.
+Both resolutions retain Semver 7. This production fix leaves the development
+tooling's vulnerable Semver 5, 6 and 7 paths for separate remediation.
+
 As of 2026-12-10, the lockfile resolves `protobufjs` to `7.6.6`, fixing
 GHSA-85hq-9rm8-3w8q (malformed input crossing field/message boundaries) and
 GHSA-vr58-973w-rrxh (unbounded recursion in runtime `Any.fromObject`). It is
