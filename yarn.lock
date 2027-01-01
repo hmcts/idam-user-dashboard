@@ -11685,8 +11685,8 @@ __metadata:
   linkType: hard
 
 "nunjucks@npm:^3.2.4":
-  version: 3.2.4
-  resolution: "nunjucks@npm:3.2.4"
+  version: 3.2.5
+  resolution: "nunjucks@npm:3.2.5"
   dependencies:
     a-sync-waterfall: "npm:^1.0.0"
     asap: "npm:^2.0.3"
@@ -11698,7 +11698,7 @@ __metadata:
       optional: true
   bin:
     nunjucks-precompile: bin/precompile
-  checksum: 10/8decb8bb762501aa1a44366acff50ab9d4ff9e57034455e62056b4ac117da40140e1f34f2270c38884f1a5b84b7d97c4afcb2e8c789ddd09f4dcfe71ce7b56bf
+  checksum: 10/ac83b319e96eacb4551795c90b9d989b366fdf674b26b851266b7791b905bed7db3c50498deb963e195dd1df113d8ee808c8bd2aa92b59ddc76e7b7f3e0aeb14
   languageName: node
   linkType: hard
 
